@@ -13,9 +13,18 @@ public class ClientHandler extends Thread {
 
     public void run() {
         try {
-            BufferedReader br = new BufferedReader(new InputStreamReader(clientSocket.getInputStream()));
-            PrintWriter out = new PrintWriter(clientSocket.getOutputStream(), true);
+        	 InputStream is = clientSocket.getInputStream();
+             // raw byte stream from the client socket
+             InputStreamReader isr = new InputStreamReader(is);
+             // InputStreamReader reads bytes and turn it into characters
+             BufferedReader br = new BufferedReader(isr);
+             // Efficient text reading
 
+             OutputStream os = clientSocket.getOutputStream();
+             // Retrieves the raw byte stream connected to the client
+             PrintWriter out = new PrintWriter(os, true);
+             // printwriter lets us send readable data
+             // true is used for autoflushing
             String message;
             while ((message = br.readLine()) != null) {
                 System.out.println("Client says: " + message);
